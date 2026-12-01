@@ -166,6 +166,28 @@ text-shadow:0 1px 5px rgba(0,0,0,.6);
   #chan-room {
   display: none;
         }
+  .bias-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bias-options label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #d8bfdc;
+  border-radius: 14px;
+  background: #f7eff9;
+}
+
+.bias-options img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
 </style>
 </head>
 <body>
