@@ -1019,6 +1019,106 @@ function chooseLifeOption(choice){
   `;
 
     }
+function chooseLifeOption(choice){
+
+  const story = document.getElementById("life-story");
+
+  const replies = {
+    "Bang Chan": [
+      "I knew you'd be curious! I have a little surprise for you.",
+      "Take your time! I'll wait for you.",
+      "Maybe... but I'm not telling you yet!"
+    ],
+    "Lee Know": [
+      "You're curious as always. Get ready.",
+      "Have breakfast first. We have time.",
+      "A surprise? You'll find out soon."
+    ],
+    "Changbin": [
+      "I knew you'd ask! It's going to be fun!",
+      "Good morning! Did you sleep well?",
+      "Maybe! But don't guess yet!"
+    ],
+    "Hyunjin": [
+      "I wanted to tell you in person.",
+      "Take your time. There's no rush.",
+      "You'll have to wait and see!"
+    ],
+    "Han": [
+      "I knew you would ask! I have so many ideas!",
+      "Good morning! I hope you slept well.",
+      "Maybe it's a surprise!"
+    ],
+    "Felix": [
+      "It's going to be a lovely day!",
+      "Good morning! Take your time.",
+      "You'll find out soon. I promise!"
+    ],
+    "Seungmin": [
+      "That was fast! I haven't told you anything yet.",
+      "Finally awake? Good morning!",
+      "You caught on too quickly!"
+    ],
+    "I.N": [
+      "I knew you would be curious!",
+      "Good morning! Take your time.",
+      "Maybe I am. You'll see!"
+    ]
+  };
+
+  story.innerHTML += `
+    <div class="feature">
+      <h3>${currentLifeBias}:</h3>
+      <p>${replies[currentLifeBias][choice - 1]}</p>
+
+      <h2>CHAPTER 02</h2>
+      <h3>A LITTLE PLAN ♡</h3>
+
+      <p>A few minutes later, ${currentLifeBias} sends another message.</p>
+
+      <p>"Let's do something together today!"</p>
+
+      <h3>What would you like to do?</h3>
+
+      <button class="answer" onclick="continueLife(1)">
+        Explore the city
+      </button>
+
+      <button class="answer" onclick="continueLife(2)">
+        Have a cozy day indoors
+      </button>
+
+      <button class="answer" onclick="continueLife(3)">
+        Try something unexpected
+      </button>
+    </div>
+  `;
+
+  story.scrollIntoView({behavior:"smooth"});
+}
+
+function continueLife(choice){
+
+  const scenes = [
+    "You decide to explore the city together. There are many little places to discover!",
+    "You choose a cozy day indoors with snacks, movies and plenty of conversations.",
+    "You decide to try something unexpected. Neither of you knows what will happen!"
+  ];
+
+  const story = document.getElementById("life-story");
+
+  story.innerHTML += `
+    <div class="feature">
+      <h2>CHAPTER 03</h2>
+      <h3>AN UNEXPECTED DAY ♡</h3>
+      <p>${scenes[choice - 1]}</p>
+      <p>${currentLifeBias}: "I'm glad we spent today together!"</p>
+      <h3>TO BE CONTINUED... ♡</h3>
+    </div>
+  `;
+
+  story.scrollIntoView({behavior:"smooth"});
+  }
 </script>
 
 <script>
