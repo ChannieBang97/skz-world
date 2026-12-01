@@ -931,6 +931,94 @@ function backToWhoKnows(){
     .scrollIntoView({behavior:"smooth"});
 
   }
+let currentLifeBias = "";
+
+function startYourSKZLife(){
+
+  const box = document.getElementById("your-skz-life");
+
+  box.style.display = "block";
+  document.getElementById("life-story").innerHTML = "";
+
+  box.scrollIntoView({behavior:"smooth"});
+
+}
+
+function beginYourSKZLife(){
+
+  currentLifeBias = document.getElementById("life-bias").value;
+
+  const genre = document.getElementById("life-genre").value;
+
+  const story = document.getElementById("life-story");
+
+  story.innerHTML = `
+    <hr>
+    <h2>CHAPTER 01</h2>
+
+    <h3>A NEW BEGINNING ♡</h3>
+
+    <p>
+      Your bias: ${currentLifeBias}
+    </p>
+
+    <p>
+      Story type: ${genre}
+    </p>
+
+    <p>
+      It's 8:17 AM.
+
+      You wake up and check your phone.
+      Suddenly, you receive a new message from
+      ${currentLifeBias}.
+    </p>
+
+    <h3>${currentLifeBias}:</h3>
+
+    <p>
+      "Good morning! Are you awake?
+      I have something planned for today!"
+    </p>
+
+    <h3>What will you reply?</h3>
+
+    <button class="answer" onclick="chooseLifeOption(1)">
+      Tell me what you have planned!
+    </button>
+
+    <button class="answer" onclick="chooseLifeOption(2)">
+      Good morning! I just woke up.
+    </button>
+
+    <button class="answer" onclick="chooseLifeOption(3)">
+      Are you planning to surprise me?
+    </button>
+  `;
+
+  story.scrollIntoView({behavior:"smooth"});
+
+}
+
+function chooseLifeOption(choice){
+
+  const story = document.getElementById("life-story");
+
+  const replies = {
+    1:"I knew you'd be curious! Get ready, I'll tell you soon.",
+    2:"Then take your time! I'll wait for you.",
+    3:"Maybe... but I'm not telling you yet!"
+  };
+
+  story.innerHTML += `
+    <div class="feature">
+      <h3>${currentLifeBias}:</h3>
+      <p>${replies[choice]}</p>
+      <h3>TO BE CONTINUED... ♡</h3>
+    </div>
+  `;
+
+    }
 </script>
 
 <script>
